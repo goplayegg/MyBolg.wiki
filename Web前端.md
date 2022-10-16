@@ -42,8 +42,8 @@ await，只能在async函数里使用
 let value = await promise
 await字面上使得JavaScript等待，直到promise处理完成
 
-跟c++ std::async一起理解
-std::future<T> fut = std::async(fun, param);
+#### 跟c++ std::async一起理解
+* std::future<T> fut = std::async(fun, param);
 写完后fun就开始异步执行，fut.get()会在当前线程等它执行完拿结果
-js async关键字只是直接放在了函数签名，调用那就是异步，返回的promiss的then可以像任务一样拿结果去处理
+* js async关键字只是直接放在了函数签名，调用那就是异步，返回的promiss的then可以像任务一样拿结果去处理
 await是在async函数里等其他promiss完成后继续下面执行用的 跟fut.get类似
