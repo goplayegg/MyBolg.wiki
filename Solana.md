@@ -15,7 +15,7 @@
 字段名 | 含义
 | -------| -------- | 
 lamports | 该账户所拥有的SOL原生代币数额（以lamports为单位）
-owner | 该账户的程序owner
+owner | 该账户的程序owner(createAccount时候可以自己指定)
 executable | 表明该账户是否可处理instructions
 data | 该账户存储的原始字节数组（程序账户存代码，数据账户存数据，帐户的最大大小为10mB，程序派生地址账户(PDA accounts)的最大大小为 10kb）
 rent_epoch | 存储费将要缴纳的epoch
@@ -92,11 +92,19 @@ SPL程序支持许多链上活动，包括创建、交换和出借代币，以�
 程序可以被任何人调用，所以必须验证合法性，改一个数据账户，必须在交易中传它的签名
 那么A调用B来改AccoutC，那么Account C必须是派生自A的PDA，A才能提供C的签名传给B去改C**
 
+### 一些限制
+* Stack容量 4K
+* Runtime 200，000 compute unites
+* CPI depth of 4
+* Tx 1232 bytes 包括了输入到指令里的程序入参data
 
+### 其他
 交易格式
 ![solana交易格式](https://img-blog.csdnimg.cn/c25470725aa04f0fab1d130afc5267c6.png#pic_center)
 
+
 SPL token
+
 ![SPL Token](https://img-blog.csdnimg.cn/4ad4475fc42e4f9db90a41a23d54d865.png#pic_center)
 
 参考博客
