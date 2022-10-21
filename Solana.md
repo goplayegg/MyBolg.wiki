@@ -84,8 +84,9 @@ SPL程序支持许多链上活动，包括创建、交换和出借代币，以�
 - 程序A派生出一个账户B，A能够为B签名，那么称B是派生自A的一个PDA
 - 使用pda，程序可以通过编程方式对某些地址签名，而不需要私钥
 - pda是看起来像公钥的32字节字符串，但没有相应的私钥
-- findProgramAddress(programId, seed)得到派生出一个PDA+bump(ed25519椭圆的凸起)
-- 该程序可以invoke_signed(seed, bump)，来为其pda签名
+- find_program_address(seed, programId)得到一个PDA和bump(ed25519椭圆的凸起)
+- 该程序可以create_program_address(bump, program_id)，来为其pda签名，invoke_signed调用cpi
+- PDA只能由生成它的程序来签名
 - 除了允许程序对不同的指令进行签名外，pda还为索引帐户提供类似hashmap的接口。
 
 **PDA一般跟CPI（程序A调用程序B）配合使用。
