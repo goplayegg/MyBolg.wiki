@@ -14,3 +14,15 @@
 
 ### Rust 小技巧 备忘
 - 给调试的程序加命令参数 用cargo run -- 参数
+
+### 结构体内移动 字段临时无效
+```rust
+fn update_buffer(&mut self, buf: String) {
+    self.current_buffer = self.next_buffer;//这个时候next_buffer被移动到了current_buffer 导致next_buffer无效，而&mut self不允许这样
+    self.next_buffer = Buffer { buffer: buf };
+}
+```
+解决方法
+```rust
+self.current_buffer = std::mem::replace(&mut self.next_buffer, Buffer { buffer: buf });
+```
