@@ -3,6 +3,7 @@
 - 惊奇的是windows安装包只有10几M大小
 - 粗略研究了下，桌面版本使用了小众的Sciter框架，是个“小而精悍”+web前端的界面框架，但看评论说Sciter bug多，但Teamviewer和Todesk等也是还在继续使用Sciter
 - 后来RustDesk转为用Flutter做桌面，原因是Sciter不开源。
+- 也有人反馈可以用[egui](https://www.egui.rs/#demo)
 
 - 讨论参考
 [https://zhuanlan.zhihu.com/p/558237015](https://zhuanlan.zhihu.com/p/558237015)
